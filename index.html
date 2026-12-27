@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#191919">
+
+    <title>TRIPLY HAITI | One trip a thousand memories</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="header">
+    <a href="#home" class="logo">TRIPLY<span>HAITI</span></a>
+
+    <nav class="navigation">
+        <a href="#home" data-i18n="navHome">Accueil</a>
+        <a href="#activities" data-i18n="navActivities">Activités</a>
+        <a href="#about" data-i18n="navAbout">À propos</a>
+        <a href="#feedback" data-i18n="navFeedback">Avis</a>
+    </nav>
+
+    <select id="languageSelector" aria-label="Choose language">
+        <option value="fr">🇫🇷 Français</option>
+        <option value="ht">🇭🇹 Kreyòl</option>
+    </select>
+</header>
+
+<main>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="eyebrow">TRIPLY HAITI</p>
+
+            <h1 data-i18n="heroTitle">
+                One trip a thousand memories
+            </h1>
+
+            <p data-i18n="heroText">
+                Des activités, des rencontres et des expériences à partager.
+            </p>
+
+            <a href="#activities" class="main-button" data-i18n="discover">
+                Découvrir les activités
+            </a>
+        </div>
+    </section>
+
+    <section class="section" id="activities">
+        <div class="section-heading">
+            <p class="eyebrow" data-i18n="explore">EXPLOREZ</p>
+
+            <h2 data-i18n="activitiesTitle">Nos activités</h2>
+
+            <p data-i18n="activitiesText">
+                Choisissez une activité et créez de nouveaux souvenirs.
+            </p>
+        </div>
+
+        <div class="filters">
+            <button class="filter active" data-category="all" data-i18n="all">
+                Tout
+            </button>
+
+            <button class="filter" data-category="Game & Chill">
+                Game & Chill
+            </button>
+
+            <button class="filter" data-category="Music & Drinks">
+                Music & Drinks
+            </button>
+
+            <button class="filter" data-category="Food & Social">
+                Food & Social
+            </button>
+        </div>
+
+        <div class="activity-grid" id="activityGrid"></div>
+    </section>
+
+    <section class="about-section" id="about">
+        <div class="about-content">
+            <p class="eyebrow">TRIPLY HAITI</p>
+
+            <h2 data-i18n="aboutTitle">
+                Plus qu'une activité, une expérience.
+            </h2>
+
+            <p data-i18n="aboutText">
+                TRIPLY HAITI est une plateforme qui rassemble les personnes
+                autour d'activités, de rencontres et de moments inoubliables.
+            </p>
+        </div>
+    </section>
+
+    <section class="section feedback-section" id="feedback">
+        <div class="section-heading">
+            <p class="eyebrow" data-i18n="community">COMMUNAUTÉ</p>
+
+            <h2 data-i18n="feedbackTitle">Partagez votre expérience</h2>
+
+            <p data-i18n="feedbackText">
+                Votre avis nous aide à améliorer nos activités.
+            </p>
+        </div>
+
+        <form id="feedbackForm" class="feedback-form">
+            <input
+                type="text"
+                id="feedbackName"
+                data-i18n-placeholder="yourName"
+                placeholder="Votre nom"
+                required
+            >
+
+            <textarea
+                id="feedbackMessage"
+                data-i18n-placeholder="yourMessage"
+                placeholder="Votre commentaire"
+                required
+            ></textarea>
+
+            <button type="submit" class="main-button" data-i18n="send">
+                Envoyer
+            </button>
+
+            <p id="feedbackStatus" class="form-message"></p>
+        </form>
+
+        <div id="feedbackList" class="feedback-list"></div>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <a href="#home" class="logo">TRIPLY<span>HAITI</span></a>
+
+    <p>One trip a thousand memories</p>
+
+    <p>© <span id="currentYear"></span> TRIPLY HAITI</p>
+</footer>
+
+<!-- Registration Modal -->
+<div class="modal" id="registrationModal" aria-hidden="true">
+    <div class="modal-content">
+
+        <button
+            type="button"
+            class="close-modal"
+            id="closeModal"
+            aria-label="Close"
+        >×</button>
+
+        <h2 data-i18n="registerTitle">Inscription à l'activité</h2>
+
+        <p id="selectedActivity" class="selected-activity"></p>
+
+        <form id="registrationForm">
+
+            <input type="hidden" id="activityId">
+
+            <label for="participantName" data-i18n="fullName">
+                Nom complet
+            </label>
+
+            <input type="text" id="participantName" required>
+
+            <label for="participantPhone" data-i18n="phone">
+                Numéro de téléphone
+            </label>
+
+            <input type="tel" id="participantPhone" required>
+
+            <label for="participantEmail">Email</label>
+
+            <input type="email" id="participantEmail">
+
+            <label for="birthDate" data-i18n="birthDate">
+                Date de naissance
+            </label>
+
+            <input type="date" id="birthDate" required>
+
+            <label for="paymentMethod" data-i18n="paymentMethod">
+                Mode de paiement
+            </label>
+
+            <select id="paymentMethod" required>
+                <option value="" data-i18n="selectPayment">
+                    Choisir un mode de paiement
+                </option>
+                <option value="MonCash">MonCash</option>
+                <option value="NatCash">NatCash</option>
+                <option value="Cash">Cash</option>
+            </select>
+
+            <div id="paymentInstructions" class="payment-instructions"></div>
+
+            <label for="paymentReference" data-i18n="paymentReference">
+                Référence de paiement
+            </label>
+
+            <input type="text" id="paymentReference">
+
+            <label class="check-label">
+                <input type="checkbox" id="ageConfirmation" required>
+
+                <span data-i18n="ageConfirmation">
+                    Je confirme avoir au moins 18 ans.
+                </span>
+            </label>
+
+            <button type="submit" class="main-button" data-i18n="confirmRegistration">
+                Confirmer l'inscription
+            </button>
+
+        </form>
+
+        <p id="registrationMessage" class="form-message"></p>
+    </div>
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>

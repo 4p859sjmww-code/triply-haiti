@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TRIPLY HAITI | Administration</title>
+
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<section id="loginSection" class="login-section">
+
+    <div class="login-box">
+        <a href="index.html" class="admin-logo">
+            TRIPLY<span>HAITI</span>
+        </a>
+
+        <p class="login-eyebrow">MANAGEMENT PLATFORM</p>
+
+        <h1 data-i18n="adminAccess">Espace administrateur</h1>
+
+        <p data-i18n="loginDescription">
+            Connectez-vous pour gérer votre plateforme.
+        </p>
+
+        <form id="loginForm">
+            <label for="adminPassword" data-i18n="password">
+                Mot de passe
+            </label>
+
+            <input
+                type="password"
+                id="adminPassword"
+                placeholder="Mot de passe administrateur"
+                required
+            >
+
+            <button type="submit" class="primary-button" data-i18n="login">
+                Se connecter
+            </button>
+
+            <p id="loginMessage" class="login-message"></p>
+        </form>
+
+        <a href="index.html" class="back-link" data-i18n="backToWebsite">
+            Retour au site
+        </a>
+    </div>
+
+</section>
+
+<!-- DASHBOARD -->
+<div id="dashboardSection" class="dashboard" hidden>
+
+    <aside class="sidebar">
+
+        <a href="index.html" class="sidebar-logo">
+            TRIPLY<span>HAITI</span>
+        </a>
+
+        <p class="sidebar-label" data-i18n="workspace">
+            WORKSPACE
+        </p>
+
+        <nav class="sidebar-nav">
+            <button class="side-link active" data-page="overview">
+                <span>▦</span>
+                <span data-i18n="overview">Tableau de bord</span>
+            </button>
+
+            <button class="side-link" data-page="activities">
+                <span>◈</span>
+                <span data-i18n="activities">Activités</span>
+            </button>
+
+            <button class="side-link" data-page="registrations">
+                <span>♧</span>
+                <span data-i18n="registrations">Inscriptions</span>
+            </button>
+
+            <button class="side-link" data-page="feedback">
+                <span>☆</span>
+                <span data-i18n="feedback">Avis</span>
+            </button>
+
+            <button class="side-link" data-page="settings">
+                <span>⚙</span>
+                <span data-i18n="settings">Paramètres</span>
+            </button>
+        </nav>
+
+        <button id="logoutButton" class="logout-button">
+            ↗ <span data-i18n="logout">Déconnexion</span>
+        </button>
+
+    </aside>
+
+    <main class="admin-main">
+
+        <header class="admin-topbar">
+            <div>
+                <p class="topbar-label">TRIPLY HAITI</p>
+                <h1 data-i18n="adminTitle">Administration</h1>
+            </div>
+
+            <select id="adminLanguage" aria-label="Admin language">
+                <option value="fr">🇫🇷 Français</option>
+                <option value="ht">🇭🇹 Kreyòl</option>
+            </select>
+        </header>
+
+        <!-- OVERVIEW -->
+        <section id="overviewPage" class="admin-page active">
+
+            <div class="page-intro">
+                <h2 data-i18n="overview">Tableau de bord</h2>
+                <p data-i18n="overviewDescription">
+                    Vue générale de votre plateforme.
+                </p>
+            </div>
+
+            <div class="stats-grid">
+
+                <article class="stat-card">
+                    <span data-i18n="totalActivities">Total des activités</span>
+                    <strong id="totalActivities">0</strong>
+                    <small>TRIPLY HAITI</small>
+                </article>
+
+                <article class="stat-card">
+                    <span data-i18n="totalRegistrations">Inscriptions</span>
+                    <strong id="totalRegistrations">0</strong>
+                    <small>TRIPLY HAITI</small>
+                </article>
+
+                <article class="stat-card">
+                    <span data-i18n="pendingRegistrations">En attente</span>
+                    <strong id="pendingRegistrations">0</strong>
+                    <small>TRIPLY HAITI</small>
+                </article>
+
+                <article class="stat-card">
+                    <span data-i18n="totalFeedback">Avis</span>
+                    <strong id="totalFeedback">0</strong>
+                    <small>TRIPLY HAITI</small>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ACTIVITIES -->
+        <section id="activitiesPage" class="admin-page">
+
+            <div class="page-heading">
+                <div>
+                    <h2 data-i18n="manageActivities">Gestion des activités</h2>
+                    <p data-i18n="activitiesDescription">
+                        Créez et gérez les activités disponibles.
+                    </p>
+                </div>
+
+                <button type="button" id="addActivityButton" class="primary-button">
+                    + <span data-i18n="addActivity">Ajouter une activité</span>
+                </button>
+            </div>
+
+            <form id="activityForm" class="admin-form" hidden>
+
+                <h3 data-i18n="activityFormTitle">Informations de l'activité</h3>
+
+                <input type="hidden" id="activityId">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="activityTitle" data-i18n="activityName">
+                            Nom de l'activité
+                        </label>
+                        <input type="text" id="activityTitle" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="activityCategory" data-i18n="category">
+                            Catégorie
+                        </label>
+
+                        <select id="activityCategory" required>
+                            <option value="Game & Chill">Game & Chill</option>
+                            <option value="Music & Drinks">Music & Drinks</option>
+                            <option value="Food & Social">Food & Social</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="activityDescription" data-i18n="description">
+                            Description
+                        </label>
+                        <textarea id="activityDescription" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="activityDate" data-i18n="date">Date</label>
+                        <input type="date" id="activityDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="activityTime" data-i18n="time">Heure</label>
+                        <input type="time" id="activityTime" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="activityLocation" data-i18n="location">Lieu</label>
+                        <input type="text" id="activityLocation" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="activityPrice" data-i18n="price">Prix (HTG)</label>
+                        <input type="number" id="activityPrice" min="0" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="activityCapacity" data-i18n="capacity">Capacité</label>
+                        <input type="number" id="activityCapacity" min="1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="activityImage" data-i18n="image">Image</label>
+                        <input
+                            type="text"
+                            id="activityImage"
+                            placeholder="images/game-night.jpeg"
+                            required
+                        >
+                        <small data-i18n="imageHelp">
+                            Exemple : images/game-night.jpeg
+                        </small>
+
+                        <div id="imagePreviewContainer" hidden>
+                            <img id="activityImagePreview" alt="Activity preview">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="activityStatus" data-i18n="visibility">
+                            Visibilité
+                        </label>
+
+                        <select id="activityStatus">
+                            <option value="Published">Published</option>
+                            <option value="Hidden">Hidden</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="primary-button" data-i18n="save">
+                        Enregistrer
+                    </button>
+
+                    <button type="button" id="cancelActivityButton" class="secondary-button" data-i18n="cancel">
+                        Annuler
+                    </button>
+                </div>
+
+            </form>
+
+            <div id="adminActivitiesList" class="admin-list"></div>
+
+        </section>
+
+        <!-- REGISTRATIONS -->
+        <section id="registrationsPage" class="admin-page">
+
+            <div class="page-intro">
+                <h2 data-i18n="manageRegistrations">Gestion des inscriptions</h2>
+                <p data-i18n="registrationsDescription">
+                    Consultez et gérez les participants.
+                </p>
+            </div>
+
+            <div id="adminRegistrationsList" class="admin-list"></div>
+
+        </section>
+
+        <!-- FEEDBACK -->
+        <section id="feedbackPage" class="admin-page">
+
+            <div class="page-intro">
+                <h2 data-i18n="manageFeedback">Gestion des avis</h2>
+                <p data-i18n="feedbackDescription">
+                    Gérez les avis publiés sur votre plateforme.
+                </p>
+            </div>
+
+            <div id="adminFeedbackList" class="admin-list"></div>
+
+        </section>
+
+        <!-- SETTINGS -->
+        <section id="settingsPage" class="admin-page">
+
+            <div class="page-intro">
+                <h2 data-i18n="paymentSettings">Paramètres de paiement</h2>
+                <p data-i18n="settingsDescription">
+                    Configurez les informations de paiement.
+                </p>
+            </div>
+
+            <form id="settingsForm" class="admin-form">
+
+                <div class="form-group">
+                    <label for="moncashNumber">MonCash Number</label>
+                    <input type="text" id="moncashNumber">
+                </div>
+
+                <div class="form-group">
+                    <label for="natcashNumber">NatCash Number</label>
+                    <input type="text" id="natcashNumber">
+                </div>
+
+                <button type="submit" class="primary-button" data-i18n="saveSettings">
+                    Enregistrer les paramètres
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+</div>
+
+<script src="admin.js"></script>
+
+</body>
+</html>
